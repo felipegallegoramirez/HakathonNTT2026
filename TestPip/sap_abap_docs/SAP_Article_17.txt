@@ -1,0 +1,24 @@
+URL: https://www.sap-press.com/abap-unit-writing-and-executing-unit-tests_4298/
+
+ABAP Unit: Writing and Executing Unit Tests
+written by
+James Wood, Joseph Rupert
+45 pages, 2017
+E-book formats: EPUB, PDF, online
+ISBN 978-1-4932-1477-8
+From the book: Object-Oriented Programming with ABAP Objects
+E-book formats: EPUB, PDF, online
+ISBN 978-1-4932-1477-8
+From the book: Object-Oriented Programming with ABAP Objects
+In this E-Bite, you’ll learn how to develop and execute automated unit tests using the ABAP Unit test framework. Verify outcomes and validate the results of paths throughout your ABAP OOP code with these tests! This E-Bite was originally published as Chapter 9 from Object-Oriented Programming with ABAP Objects.
+- Define and implement unit test classes
+- Execute and evaluate test results
+- Understand the benefits of test-driven and behavior-driven development
+Content Keywords:
+ABAP Objects (OOP), custom constraints, ABAP workbench, dependency injection , test classes and methods
+‹
+›
+Your web browser does not support this website feature!
+Your browser is outdated and is not compatible with the latest online technologies.
+Here are instructions on
+how to upgrade to a modern web browser.

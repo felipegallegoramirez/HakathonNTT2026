@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABAP Code Studio v2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="app-sidebar">
+        <div class="app-logo" title="ABAP Studio" onclick="location.reload()">⚡</div>
+        <div id="toast-container"
+            style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;">
+        </div>
+
+        <div class="nav-item active" onclick="app.switchTab('packager')">
+            <span class="nav-icon">📦</span>
+            <span>Composer</span>
+        </div>
+
+        <div class="nav-item" onclick="app.switchTab('viewer')">
+            <span class="nav-icon">👁️</span>
+            <span>AI Review</span>
+        </div>
+
+        <div class="nav-item" onclick="app.switchTab('prompts')">
+            <span class="nav-icon">⚡</span>
+            <span>Prompts</span>
+        </div>
+
+        <div style="margin-top: auto; width: 100%; padding-bottom: 20px;">
+            <button class="btn-demo" onclick="app.loadExampleData()" title="Cargar Ejemplo Coherente">
+                <span class="nav-icon">💡</span>
+                <span>Load Example</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <header>
+            <h1><span style="color: var(--primary);">⚡</span> ABAP Studio <span
+                    style="font-size:0.75rem; color: var(--text-dim); font-weight:normal; margin-left: 10px;">| Project
+                    Workspace</span></h1>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div
+                    style="font-size:0.75rem; color: var(--text-dim); background: var(--bg-input); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border);">
+                    Branch: <span style="color: var(--text-main);">main</span>
+                </div>
+                <div style="font-size:0.75rem; color: var(--text-dim);">
+                    v2.1.0-stable
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- MODULE 1: COMPOSER (Packager) -->
+            <div id="module-packager" class="module active">
+                <div class="packager-layout">
+                    <aside class="sidebar">
+                        <h3>Project Explorer</h3>
+                        <div id="file-tree"></div>
+                        <div class="composer-context-panel">
+                            <label class="panel-label">
+                                <span>⚡</span> AI Orchestrator
+                            </label>
+                            <select id="composer-prompt-select">
+                                <option value="">-- No prompt selected --</option>
+                            </select>
+                            <button class="btn-primary full-width" onclick="packager.generateJSON()">🚀 Prepare
+                                Context</button>
+                        </div>
+                        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📂
+                                Import JSON</button>
+                            <input type="file" id="import-file" style="display:none"
+                                onchange="packager.importJSON(this)" accept=".json">
+                            <button class="btn-secondary" onclick="packager.openPasteModal()">📋 Paste JSON</button>
+                            <button class="btn-danger btn-sm" onclick="packager.clearData()">Clear Workspace</button>
+                        </div>
+                    </aside>
+
+                    <div class="editor-area" id="editor-container">
+                        <div class="code-block" id="block-principal">
+                            <h3>📄 Main Object</h3>
+                            <div style="margin-bottom: 1rem; display: grid; grid-template-columns: 1fr; gap: 10px;">
+                                <div>
+                                    <label>Object Name</label>
+                                    <input type="text" id="principal-name" placeholder="z_program_main"
+                                        value="z_report_main">
+                                </div>
+                            </div>
+                            <label>ABAP Source</label>
+                            <div class="editor-wrapper" id="wrapper-principal">
+                                <div id="principal-highlight" class="code-highlight-overlay"></div>
+                                <textarea id="principal-code" class="code-editor" spellcheck="false"
+                                    oninput="packager.syncHighlight('principal')"
+                                    onscroll="packager.syncScroll('principal')"
+                                    placeholder="Paste your ABAP code here...">REPORT z_report_main.
+
+DATA: gv_data TYPE string.
+
+START-OF-SELECTION.
+  WRITE 'Hello World'.</textarea>
+                            </div>
+                        </div>
+
+                        <div id="includes-container"></div>
+
+                        <button class="btn-secondary" style="border-style: dashed; width: 100%; padding: 1.5rem;"
+                            onclick="packager.addInclude()">+
+                            Add Source Include</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 2: PROMPTS -->
+            <div id="module-prompts" class="module">
+                <div class="module-content">
+                    <div class="section-header"
+                        style="display:flex; justify-content:space-between; align-items:center;">
+                        <h2>⚡ Prompt Library</h2>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-secondary" style="border-color: var(--accent); color: var(--accent);"
+                                onclick="promptManager.openMasterTool()">✨ Prompter Master</button>
+                            <button class="btn-primary" onclick="promptManager.openAddModal()">➕ Create New
+                                Prompt</button>
+                        </div>
+                    </div>
+
+                    <div class="prompts-grid" id="prompts-grid-container">
+                        <!-- Cards will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 3: AI REVIEW (Viewer) -->
+            <div id="module-viewer" class="module">
+                <div class="viewer-layout">
+                    <div class="code-viewer-panel">
+                        <div
+                            style="padding: 0.75rem 1.25rem; background: rgba(0,0,0,0.2); font-size: 0.75rem; color: var(--text-dim); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between;">
+                            <span>SOURCE CODE EXPLORER</span>
+                            <span id="viewer-filename">No file loaded</span>
+                        </div>
+                        <div
+                            style="padding: 0.75rem 1.25rem; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-primary btn-sm" onclick="viewer.openAddDataModal()">➕ Import
+                                Insight</button>
+                            <input type="file" id="suggestions-upload" accept=".json" style="display:none;"
+                                onchange="viewer.loadSuggestionsFile(this)">
+                            <button class="btn-secondary btn-sm"
+                                onclick="document.getElementById('suggestions-upload').click()">📂 Load JSON</button>
+                            <div style="flex: 1;"></div>
+                            <button class="btn-primary btn-sm" onclick="viewer.showAcceptedChanges()">✅ Sync
+                                Changes</button>
+                        </div>
+                        <div id="code-display-area" class="code-display">
+                            <div
+                                style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-dim); gap: 15px;">
+                                <div style="font-size: 3rem; opacity: 0.2;">👁️</div>
+                                <p>Load an Audit JSON to start the AI Review session.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suggestions-panel">
+                        <div id="general-info-area"></div>
+                        <div id="cards-container" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-status-bar">
+            <div class="status-left">
+                <span class="status-item"><span class="status-dot"></span> Ready</span>
+                <span class="status-item">ABAP 7.50+</span>
+            </div>
+            <div class="status-right">
+                <span class="status-item">UTF-8</span>
+                <span class="status-item" id="status-line-count">Lines: 0</span>
+                <span class="status-item">AI Studio v2.1</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MAIN MODAL -->
+    <div id="main-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Title</h3>
+                <button class="close-modal" onclick="app.closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

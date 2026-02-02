@@ -1,0 +1,75 @@
+URL: https://www.tutorialspoint.com/sap_abap/sap_abap_dictionary.htm
+
+- SAP ABAP - Home
+- SAP ABAP - Overview
+- SAP ABAP - Environment
+- SAP ABAP - Screen Navigation
+- SAP ABAP - Basic Syntax
+- SAP ABAP - Data Types
+- SAP ABAP - Variables
+- SAP ABAP - Constants & Literals
+- SAP ABAP - Operators
+- SAP ABAP - Loop Control
+- SAP ABAP - Decisions
+- SAP ABAP - Strings
+- SAP ABAP - Date & Time
+- SAP ABAP - Formatting Data
+- SAP ABAP - Exception Handling
+- SAP ABAP - Dictionary
+- SAP ABAP - Domains
+- SAP ABAP - Data Elements
+- SAP ABAP - Tables
+- SAP ABAP - Structures
+- SAP ABAP - Views
+- SAP ABAP - Search Help
+- SAP ABAP - Lock Objects
+- SAP ABAP - Modularization
+- SAP ABAP - Subroutines
+- SAP ABAP - Macros
+- SAP ABAP - Function Modules
+- SAP ABAP - Include Programs
+- SAP ABAP - Open SQL Overview
+- SAP ABAP - Native SQL Overview
+- SAP ABAP - Internal Tables
+- SAP ABAP - Creating Internal Tables
+- ABAP - Populating Internal Tables
+- SAP ABAP - Copying Internal Tables
+- SAP ABAP - Reading Internal Tables
+- SAP ABAP - Deleting Internal Tables
+- SAP ABAP - Object Orientation
+- SAP ABAP - Objects
+- SAP ABAP - Classes
+- SAP ABAP - Inheritance
+- SAP ABAP - Polymorphism
+- SAP ABAP - Encapsulation
+- SAP ABAP - Interfaces
+- SAP ABAP - Object Events
+- SAP ABAP - Report Programming
+- SAP ABAP - Dialog Programming
+- SAP ABAP - Smart Forms
+- SAP ABAP - SAPscripts
+- SAP ABAP - Customer Exits
+- SAP ABAP - User Exits
+- SAP ABAP - Business Add-Ins
+- SAP ABAP - Web Dynpro
+SAP ABAP - Dictionary
+As you are aware, SQL can be divided into two parts −
+- DML (Data Manipulation Language)
+- DDL (Data Definition Language)
+DML part consists of query and update commands such as SELECT, INSERT, UPDATE, DELETE, etc. and ABAP programs handle the DML part of SQL. DDL part consists of commands such as CREATE TABLE, CREATE INDEX, DROP TABLE, ALTER TABLE, etc. and ABAP Dictionary handles the DDL part of SQL.
+ABAP Dictionary can be viewed as metadata (i.e. data about data) that resides in the SAP database along with the metadata maintained by the database. The Dictionary is used to create and manage data definitions and to create Tables, Data Elements, Domains, Views and Types.
+Basic Types in ABAP Dictionary
+The basic types in ABAP Dictionary are as follows −
+Data elements describe an elementary type by defining the data type, length and possibly decimal places.
+Structures with components that can have any type.
+Table types describe the structure of an internal table.
+Various objects in the Dictionary environment can be referenced in ABAP programs. The Dictionary is known as the global area. The objects in the Dictionary are global to all ABAP programs and the data in ABAP programs can be declared by reference to these Dictionary global objects.
+The Dictionary supports the definition of user-defined types and these types are used in ABAP programs. They also define the structure of database objects such as tables, views and indexes. These objects are created automatically in the underlying database in their Dictionary definitions when the objects are activated. The Dictionary also provides editing tools like Search Help and locking tool like Lock Objects.
+Dictionary Tasks
+ABAP Dictionary achieves the following −
+- Enforces data integrity.
+- Manages data definitions without redundancy.
+- Integrates tightly with rest of the ABAP development workbench.
+Example
+Any complex user-defined type can be built from the 3 basic types in the Dictionary. Customer data is stored in a structure Customer with the components Name, Address and Telephone as depicted in the following image. Name is also a structure with components, First name and Last name. Both of these components are elementary because their type is defined by a data element.
+The type of component Address is defined by a structure whose components are also structures, and the Telephone component is defined by a table type because a customer can have more than one telephone number. Types are used in ABAP programs and also to define the types of interface parameters of function modules.

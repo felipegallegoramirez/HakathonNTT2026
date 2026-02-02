@@ -1,0 +1,41 @@
+URL: https://www.sap-press.com/online-courses/abap-unit-testing/
+
+Online Course: On Demand
+ABAP Unit Testing
+with Dr. Kerem Koseoglu
+The course in detail:
+Get to know the ABAP Unit testing framework! In this one-day course, expert Dr. Kerem Koseoglu offers a practical introduction that covers ABAP unit testing in object-oriented ABAP (OO-ABAP), end to end. Learn to define unit test classes, execute tests, and evaluate results through detailed code examples and practical demonstrations. Understand the benefits of mocking for unit tests and learn about alternative options. Explore best practices for test-driven development. The core concepts covered in this course will help you write, run, and maintain valuable ABAP unit tests and improve your applications!
+What you'll learn:
+- Understand the ABAP Unit framework
+- Learn to code unit tests
+- Develop mock methods
+- Explore test-driven developments
+Who is the ABAP Unit Testing course suitable for?
+- ABAP developers
+Prerequisite: Attendees should have a good understanding of object-oriented programming with ABAP. If you need more information about the learning level, please feel free to ask us.
+These ABAP unit testing topics will be covered in this course:
+- ABAP Unit framework
+- Test classes
+- Passed and failed tests
+- Assertion methods
+- Mocking
+- Dependency injection
+- Test doubles and test seams
+- Test-driven development
+The "5 Things You Should Know" about this course:
+Not sure if this course is right for you? Learn about it from the instructor!
+Learn more about Rheinwerk Courses with our FAQ.
+Online Courses
+ABAP Unit Testing
+Shore up shortcomings in your ABAP code with unit testing! Learn to write and implement test classes, evaluate test results, create mock methods, and more.
+Ticket Options
+Your Expert
+Dr. Kerem Koseoglu is a freelance SAP software architect who specializes in ABAP programming. He regularly teaches professional training courses for ABAP developers. He has participated in global software development projects in a variety of roles, including lead architect, team lead, developer, technical advisor, instructor, and project manager. He is the author of Design Patterns in ABAP Objects (SAP PRESS), SQL: The Practical Guide (Rheinwerk Publishing), and several books and articles for technical magazines in Turkey. He has a Ph.D. in organizational behavior.
+Pair This Course with These Books
+E-book, Print, Bundle
+E-book, Print, Bundle
+Ready to take your SAP skills to the next level?
+Visit our course webpage to explore our upcoming sessions and secure your spot today with our early bird pricing! Thank you for choosing us as your trusted partner in SAP education.
+via the ticket shop by our partner pretix
+with credit card or PayPal
+Get in touch for a quote

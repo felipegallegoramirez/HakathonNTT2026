@@ -1,0 +1,38 @@
+URL: https://www.certqueen.com/news_ABAP_Cloud_Development_Model_Explained_Best_Practices_for_SAP_Cloud_Solutions_4215.html
+
+The ABAP Cloud Development Model is a modern, standardized approach to developing applications with ABAP, specifically tailored for cloud and hybrid SAP environments. It defines a consistent, clean, and secure programming approach for ABAP developers building new solutions or extensions on cloud-centric SAP platforms, emphasizing best practices and modern development techniques.
+Cloud-Ready Development
+Specifically designed for cloud environments, ensuring your solutions work smoothly in SAP Cloud products. Supports cloud qualities: elasticity, multi-tenancy, robustness, and security.
+Clean Core Principle
+Encourages a strict separation between SAP’s standard software ("clean core") and customer-specific developments. Modifications of standard SAP objects are avoided completely, promoting easier upgrades and maintenance.
+Restricted ABAP Language Scope
+The ABAP Cloud model limits the available ABAP language elements. Certain language elements and technologies from classic ABAP (like obsolete statements, direct database updates, and access to classical SAP GUI elements) are intentionally not allowed. This promotes higher code quality, better performance, security, and stability.
+Released APIs
+Extensions and integrations are only built using stable, officially released public APIs. ABAP Cloud development relies on SAP-released interfaces to communicate with SAP standard functionality.
+Usage of ABAP RESTful Application Programming Model (RAP)
+ABAP Cloud strongly recommends using RAP for building transactional, analytical, and service-based applications. RAP provides simplified tools and techniques to define data models, business logic, services, and UI integration efficiently.
+Integrated Development Environment
+ABAP Cloud development is typically performed within ABAP Development Tools (ADT) in Eclipse. ADT supports modern features like syntax checks, refactoring, debugging, automated testing, and Continuous Integration/Continuous Delivery (CI/CD) processes.
+The ABAP Cloud Development Model is explicitly supported and mandatory or recommended in the following SAP products:
+SAP BTP ABAP Environment (Mandatory, all releases) Cloud-native ABAP platform providing Platform-as-a-Service (PaaS) offerings.
+SAP S/4HANA Cloud Public Edition
+(Mandatory since release 2208 for new customers) Fully cloud-based ERP solution delivered as Software-as-a-Service (SaaS).
+SAP S/4HANA Cloud Private Edition
+(Recommended since 2022, following the 3-tier model) Private cloud-managed ERP solution, providing more customization options than the public edition.
+SAP S/4HANA On-premise Edition (Recommended since 2022, following the 3-tier model) Traditional on-premise deployment of SAP S/4HANA, where adoption of ABAP Cloud is encouraged but optional.
+Enhanced Maintainability Simpler code structure and no modifications to the core help in easily applying upgrades and innovations.
+Increased Stability By using only public APIs, applications have increased reliability, fewer unexpected breaks, and smoother transitions.
+Improved Security Strict limitations on language constructs and system-level operations prevent many typical vulnerabilities.
+Better Innovation Adoption The clean separation from standard SAP components allows customers to quickly adopt new innovations from SAP without disruption.
+Consistent Developer Experience A unified and streamlined approach leads to reduced learning curves, better collaboration, and overall higher productivity.
+Cloud-Ready Scalability Built explicitly to leverage cloud scalability, supporting growth seamlessly and efficiently.
+| Aspect | ABAP Cloud | Classic ABAP |
+|---|---|---|
+| Language Scope | Restricted set, cloud-compatible only | Full ABAP, including legacy constructs |
+| Core Modifications | Not allowed | Possible, but not recommended |
+| APIs | Only released public APIs | Public & private APIs, direct DB access |
+| Environment | Cloud-focused (SAP BTP, S/4HANA Cloud) | On-premise S/4HANA and ECC |
+| Upgrades & Innovation | Easier upgrades, rapid adoption | Complex upgrades, potential disruptions |
+| Recommended Programming Model | ABAP RAP | Classical programming, WebDynpro, traditional ABAP reports |
+Developing side-by-side extensions for SAP cloud products. Creating custom Fiori apps utilizing modern ABAP and SAPUI5 frameworks. Implementing services and integrations that leverage SAP’s public APIs. Building applications on SAP Business Technology Platform (SAP BTP) to integrate seamlessly with S/4HANA Cloud or other cloud solutions.
+The ABAP Cloud Development Model modernizes the traditional ABAP language and development practices, bringing them in line with contemporary cloud requirements. By adopting this model, you ensure that your ABAP applications are robust, scalable, secure, easy to maintain, and fully aligned with SAP's future direction in cloud and hybrid deployments.

@@ -1,0 +1,60 @@
+URL: https://www.tutorialspoint.com/sap_abap/index.htm
+
+- SAP ABAP - Home
+- SAP ABAP - Overview
+- SAP ABAP - Environment
+- SAP ABAP - Screen Navigation
+- SAP ABAP - Basic Syntax
+- SAP ABAP - Data Types
+- SAP ABAP - Variables
+- SAP ABAP - Constants & Literals
+- SAP ABAP - Operators
+- SAP ABAP - Loop Control
+- SAP ABAP - Decisions
+- SAP ABAP - Strings
+- SAP ABAP - Date & Time
+- SAP ABAP - Formatting Data
+- SAP ABAP - Exception Handling
+- SAP ABAP - Dictionary
+- SAP ABAP - Domains
+- SAP ABAP - Data Elements
+- SAP ABAP - Tables
+- SAP ABAP - Structures
+- SAP ABAP - Views
+- SAP ABAP - Search Help
+- SAP ABAP - Lock Objects
+- SAP ABAP - Modularization
+- SAP ABAP - Subroutines
+- SAP ABAP - Macros
+- SAP ABAP - Function Modules
+- SAP ABAP - Include Programs
+- SAP ABAP - Open SQL Overview
+- SAP ABAP - Native SQL Overview
+- SAP ABAP - Internal Tables
+- SAP ABAP - Creating Internal Tables
+- ABAP - Populating Internal Tables
+- SAP ABAP - Copying Internal Tables
+- SAP ABAP - Reading Internal Tables
+- SAP ABAP - Deleting Internal Tables
+- SAP ABAP - Object Orientation
+- SAP ABAP - Objects
+- SAP ABAP - Classes
+- SAP ABAP - Inheritance
+- SAP ABAP - Polymorphism
+- SAP ABAP - Encapsulation
+- SAP ABAP - Interfaces
+- SAP ABAP - Object Events
+- SAP ABAP - Report Programming
+- SAP ABAP - Dialog Programming
+- SAP ABAP - Smart Forms
+- SAP ABAP - SAPscripts
+- SAP ABAP - Customer Exits
+- SAP ABAP - User Exits
+- SAP ABAP - Business Add-Ins
+- SAP ABAP - Web Dynpro
+SAP ABAP Tutorial
+ABAP (Advanced Business Application Programming), is a fourth-generation programming language, used for development and customization purposes in the SAP software. Currently positioned along with Java, as the main language for SAP application server programming, most of the programs are executed under the control of the run-time system. This tutorial explains the key concepts of SAP ABAP.
+Audience
+SAP ABAP is a high level language that is primarily used to develop enterprise application for large business and financial institution on SAP platform. This tutorial is designed for those who want to learn the basics of SAP ABAP and advance in the field of software development.
+Prerequisites
+You need to have a basic understanding of Java programming and Database technologies like PL/SQL to make the most of this tutorial.
